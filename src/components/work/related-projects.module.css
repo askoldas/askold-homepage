@@ -1,3 +1,9 @@
+.adjacent { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 64px; padding-block: 28px; background: #11110f; padding-inline: clamp(20px, 3vw, 40px); }
+.adjacentLink { display: grid; gap: 8px; text-decoration: none; min-height: 48px; align-content: center; }
+.adjacentNext { text-align: right; justify-items: end; }
+.adjacentLabel { font-size: 14px; color: var(--color-muted); }
+.adjacentTitle { font-family: var(--font-editorial); font-size: clamp(26px, 2.8vw, 38px); line-height: 1.05; transition: color 160ms ease; }
+.adjacentLink:hover .adjacentTitle { color: var(--color-gold); }
 .heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 16px 32px; margin-bottom: 40px; }
 .heading > a { margin-top: 0; }
 .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 36px 28px; list-style: none; padding: 0; margin: 0 0 20px; }
@@ -10,6 +16,8 @@
 .project:focus-visible { outline-offset: 6px; }
 @media (max-width: 1023px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 24px; } }
 @media (max-width: 760px) {
+  .adjacent { grid-template-columns: 1fr; gap: 20px; margin-bottom: 48px; }
+  .adjacentNext { text-align: left; justify-items: start; }
   .heading { margin-bottom: 28px; gap: 12px 24px; }
   .grid { gap: 28px 18px; }
   .project h3 { font-size: 19px; margin-top: 14px; }

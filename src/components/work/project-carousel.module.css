@@ -25,5 +25,7 @@
   .slide:nth-child(2) .mediaLink { transform: scale(.62); }
   .slide h3 { font-size: 23px; }
   .slide p { font-size: 15px; }
+  .slide .caption { transition: opacity 260ms ease; }
+  .slide[data-slot="next"] .caption { opacity: 0; pointer-events: none; }
   .controls { position: static; gap: 16px; margin: 0 0 24px; }
 }

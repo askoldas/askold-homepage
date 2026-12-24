@@ -1,7 +1,8 @@
 import type { Project, ProjectImage } from "@/types/project";
 
 export interface CaseGalleryImage extends ProjectImage { caption?: string }
-export interface AnalyticsEvidence { title: string; image?: ProjectImage; caption?: string; period?: string; capturedOn?: string }
+export interface EvidenceMetric { label: string; current: string; previous: string }
+export interface AnalyticsEvidence { title: string; image?: ProjectImage; caption?: string; period?: string; capturedOn?: string; metrics?: readonly EvidenceMetric[] }
 export interface CaseSection { title: string; paragraphs: readonly string[]; image?: ProjectImage; gallery?: readonly CaseGalleryImage[]; analyticsEvidence?: readonly AnalyticsEvidence[] }
 export interface CaseProject extends Project { industry: string; scope: string; introduction: string; sections: readonly CaseSection[]; cover: ProjectImage; caseHero?: ProjectImage; introPlacement?: "hero" | "after-overview" | number; introVideo?: { src: string; poster: string; logo: string; width: number; height: number } }
 export const ilabSearchEvidence = {
@@ -9,6 +10,12 @@ export const ilabSearchEvidence = {
   image: { src: "/media/evidence/ilab-search-console-october-comparison.jpg", alt: "Search Console report comparing clicks, impressions, click-through rate and average position for October 2026 and October 2025", width: 1030, height: 233 },
   caption: "Owner-provided Search Console report: 1.68K versus 1.07K clicks, 30K versus 21.3K impressions, 5.6% versus 5% click-through rate, and average position 4.7 versus 8.6.",
   period: "1–31 October 2026 compared with 1–31 October 2025.",
+  metrics: [
+    { label: "Total clicks", current: "1.68K", previous: "vs 1.07K (Oct 2025)" },
+    { label: "Impressions", current: "30K", previous: "vs 21.3K (Oct 2025)" },
+    { label: "Average CTR", current: "5.6%", previous: "vs 5.0% (Oct 2025)" },
+    { label: "Average position", current: "4.7", previous: "vs 8.6 (Oct 2025)" },
+  ],
 } satisfies AnalyticsEvidence;
 export const ilabTrafficEvidence = {
   title: "Traffic over time",
@@ -21,6 +28,8 @@ const mobile = (name: string, alt: string): ProjectImage => ({ src: `/media/work
 export const projects: readonly CaseProject[] = [
   {
     id: "ilab", slug: "ilab", title: "iLab", industry: "Device repair & repair parts", scope: "Design, development, service architecture & commerce",
+    workOrder: 1, presentationMode: "systems",
+    categories: ["custom-development", "business-websites", "ecommerce"],
     summary: "A repair service website and a parts catalog, connected by clear device and model navigation.",
     introduction: "A repair customer needs to find the right service. A parts buyer needs to identify the right component. iLab brings these different needs into a related service website and product catalog.",
     disciplines: ["design", "development", "ecommerce", "seo"], websiteUrl: "https://ilab.lv",
@@ -38,7 +47,43 @@ export const projects: readonly CaseProject[] = [
     ],
   },
   {
+    id: "infoman", slug: "infoman", title: "Info Man", industry: "Public data & civic analytics", scope: "Brand identity, data architecture & custom web platform",
+    workOrder: 2, featuredInCarousel: true, presentationMode: "systems",
+    categories: ["custom-development", "business-websites"],
+    disciplines: ["design", "development", "seo"], websiteUrl: "https://infoman.lt",
+    summary: "An automated Lithuanian public-data platform bringing daily prices, live energy rates and historical national statistics into one searchable interface.",
+    introduction: "Public figures usually live across dozens of separate institutional portals. Info Man gathers automated daily updates—from Nord Pool electricity exchange rates and supermarket promotions to long-term national statistics since 1990—and presents them with clear sources and direct navigation.",
+    cover: desktop("infoman-desktop", "Info Man Lithuanian public-data platform homepage with live macro ticker, search and daily metrics"),
+    evidence: [{ title: "Public data platform", source: "https://infoman.lt", verifiedOn: "2026-12-24", note: "Public interface observations and live captures." }],
+    sections: [
+      { title: "Public numbers, organized for daily use", paragraphs: ["Info Man brings 35+ public-data sections together in a calm editorial interface designed for fast scanning. A live top ticker highlights key national indicators, while the opening screen pairs direct search with four immediate daily figures: next-day electricity exchange pricing, active retail promotions, open grant calls and inflation.", "The platform supports Lithuanian and English switching, light and dark themes, page bookmarking and installable web-app access so returning visitors can check daily figures without friction."] },
+      { title: "Live energy pricing at a glance", paragraphs: ["The electricity view tracks day-ahead Nord Pool exchange prices for Lithuania via Elering on an hourly basis. Visitors immediately see the cheapest three-hour window, daily average and hourly bar chart alongside plain-language context distinguishing wholesale exchange rates from final utility bills."], image: desktop("infoman-elektra", "Info Man day-ahead Nord Pool electricity exchange price chart for Lithuania") },
+      { title: "Comparing everyday retail offers", paragraphs: ["The retail promotions section collects daily flyers from six Lithuanian supermarket chains—Maxima, Rimi, Iki, Lidl, Norfa and Aibė—into one filterable index. Unit-price highlights surface the lowest prices for everyday staples, with search, store counts, category tabs and a filter for non-loyalty deals."], image: desktop("infoman-akcijos", "Info Man supermarket promotions aggregator across six Lithuanian retail chains") },
+      { title: "Long-term context since 1990", paragraphs: ["Beyond daily prices, Lietuva skaičiais organizes demographic, economic and societal datasets from Eurostat, the ECB, Statistics Lithuania, Sodra, Regitra and other official sources. Each indicator pairs the latest figure and trend with a dedicated historical series and explicit source links."], image: desktop("infoman-skaiciai", "Info Man Lithuania in numbers statistics overview with demographic indicators and source links") },
+      { title: "Readable data on smaller screens", paragraphs: ["On mobile, the dense multi-source platform simplifies into a clear vertical rhythm: live macro ticker, instant search, quick language and theme controls, and two-column daily summary tiles that stay legible with a thumb."], image: mobile("infoman-mobile", "Info Man mobile homepage showing live data ticker, search and daily summary metrics") },
+    ],
+  },
+  {
+    id: "dakiflis", slug: "dakiflis", title: "DAKIFLIS", industry: "Specialist tiling & renovation", scope: "Brand identity, business cards & bilingual architectural website",
+    workOrder: 3, featuredInCarousel: true, presentationMode: "identity",
+    categories: ["brand-identity", "business-websites", "custom-development"],
+    disciplines: ["design", "development"], websiteUrl: "https://dakiflis.no",
+    summary: "Brand identity, print collateral and a bilingual Norwegian/English website for an architectural tiling and renovation specialist in Oslo.",
+    introduction: "Specialist tiling lives in alignment, mitered corners and disciplined preparation. DAKIFLIS needed a visual identity, print stationery and a bilingual website in Norwegian and English that reflect the same architectural precision.",
+    cover: desktop("dakiflis-desktop", "DAKIFLIS Norwegian specialist tiling website hero with monochrome architectural stonework"),
+    evidence: [{ title: "Public website and print business card artwork", source: "https://dakiflis.no", verifiedOn: "2026-12-24", note: "Public bilingual interface captures alongside brand identity and print business card designs." }],
+    sections: [
+      { title: "A mark built from tile geometry", paragraphs: ["The identity centers on a segmented geometric cube monogram forming an architectural D, paired with a two-weight DAKIFLIS wordmark and the subtitle Spesialistflis & Renovering.", "That same structural language carries directly into print: thick matte business cards split diagonally between warm stone and deep charcoal, accented with fine geometric wireframe lines from the mark and clear Norwegian contact details."], gallery: [{ src: "/media/work/dakiflis-logo-showcase.webp", alt: "DAKIFLIS logo and Spesialistflis & Renovering subtitle debossed on honed warm limestone tile", width: 1248, height: 832, caption: "Logo showcase on honed architectural limestone" }, { src: "/media/work/dakiflis-business-cards.webp", alt: "DAKIFLIS matte diagonal black and stone-white printed business cards stacked on dark basalt slate", width: 1248, height: 832, caption: "Printed business cards" }] },
+      { title: "Four disciplines, one technical standard", paragraphs: ["The website structures the company's work into four clear disciplines: industrial and commercial tiling, residential floors and walls, bespoke architectural and design tile work—such as herringbone and 45° mitered basalt edges—and full wet-room bathroom renovations.", "Restrained architectural grid lines, monochrome photography and concise technical details communicate craft and preparation rather than generic trade templates."], image: desktop("dakiflis-services", "DAKIFLIS services section presenting four specialist tiling disciplines") },
+      { title: "Filterable project presentation", paragraphs: ["Selected projects and contractor references are organized with discipline filters—commercial, residential, specialist design and bathroom renovation—pairing large-format stone photography with exact tile dimensions and material specifications."], image: desktop("dakiflis-projects", "DAKIFLIS filterable selected projects and contractor references") },
+      { title: "A direct path to a project estimate", paragraphs: ["The closing inquiry band shifts to a deep charcoal architectural surface, placing the Oslo and Akershus service area, direct phone and email beside a focused inquiry form tailored by project type."], image: desktop("dakiflis-contact", "DAKIFLIS dark architectural contact section and project inquiry form") },
+      { title: "Architectural clarity on mobile", paragraphs: ["On smaller viewports, the Norwegian/English switcher, primary inquiry action, four service shortcuts and monochrome stonework photography remain cleanly framed without clutter."], image: mobile("dakiflis-mobile", "DAKIFLIS mobile homepage showing headline, bilingual switcher and architectural photography") },
+    ],
+  },
+  {
     id: "frio-estrella", slug: "frio-estrella", title: "FRIO ESTRELLA", industry: "Air conditioning & ventilation", scope: "Service website & interactive estimate experience", disciplines: ["design", "development"], websiteUrl: "https://frioestrella.com",
+    workOrder: 8, presentationMode: "business",
+    categories: ["custom-development", "business-websites"],
     summary: "A service-led website that connects cooling needs with an interactive estimate and a quote inquiry.", introduction: "Air conditioning is a considered purchase. The website introduces installation, maintenance, repair and ventilation, then gives visitors a practical way to explore an initial estimate.",
     cover: desktop("frio-desktop", "FRIO ESTRELLA air-conditioning website with service information"),
     sections: [
@@ -51,6 +96,8 @@ export const projects: readonly CaseProject[] = [
   },
   {
     id: "latvir", slug: "latvir", title: "LATVIR", industry: "Funeral services", scope: "Service information & contact-focused website", disciplines: ["design", "development"], websiteUrl: "https://www.latvir.lv",
+    workOrder: 10, presentationMode: "business",
+    categories: ["business-websites"],
     summary: "A calm information hierarchy for a service where clarity and immediate contact matter.", introduction: "Some websites are used during difficult moments. LATVIR’s funeral-services website needs to provide understandable information and an immediate route to personal help.",
     cover: desktop("latvir-desktop", "LATVIR funeral-services website with prominent telephone contact"),
     sections: [
@@ -63,6 +110,8 @@ export const projects: readonly CaseProject[] = [
   },
   {
     id: "fixmobile", slug: "fixmobile", title: "FixMobile", industry: "Mobile devices & accessories", scope: "Identity, interface design & online shop", disciplines: ["design", "development", "ecommerce"],
+    workOrder: 9, presentationMode: "identity",
+    categories: ["custom-development", "ecommerce", "brand-identity", "creative-marketing"],
     summary: "Brand and shop design brought together across product browsing and detail pages.", introduction: "FixMobile combines identity work with a commerce interface. Original project materials show the website, product presentation and supporting brand applications.",
     cover: { src: "/media/work/fixmobile-overview.webp", alt: "Original FixMobile project presentation showing the website and visual identity", width: 1600, height: 1600 },
     caseHero: { src: "/media/work/fixmobile-logo-showcase.webp", alt: "Original FixMobile logo and brand identity presentation", width: 768, height: 512 },
@@ -76,6 +125,8 @@ export const projects: readonly CaseProject[] = [
   },
   {
     id: "seoquill", slug: "seoquill", title: "SeoQuill", industry: "Content services", scope: "Website design & custom ordering interface", disciplines: ["design", "development"],
+    workOrder: 7, featuredInCarousel: true, presentationMode: "business",
+    categories: ["custom-development", "brand-identity"],
     summary: "A content-services website with a dedicated ordering interface.", introduction: "SeoQuill’s original project materials connect a service presentation with a custom content-ordering experience. The website needs to explain the offer and help turn it into a structured request.",
     cover: { src: "/media/work/seoquill-cover.webp", alt: "Original SeoQuill content-services homepage design", width: 600, height: 500 },
     sections: [
@@ -86,6 +137,8 @@ export const projects: readonly CaseProject[] = [
   },
   {
     id: "masterbean", slug: "masterbean", title: "MasterBean", industry: "Coffee roasting", scope: "Brand identity, packaging, website & WooCommerce shop", disciplines: ["design", "development", "ecommerce"],
+    workOrder: 5, featuredInCarousel: true, presentationMode: "identity",
+    categories: ["ecommerce", "brand-identity", "creative-marketing"],
     summary: "A coffee brand connected across its identity, packaging and WordPress online store.",
     introduction: "MasterBean brings the physical and digital sides of a coffee brand together. The original project archive documents a complete branding package, packaging design, a website concept and an online store built with WordPress and WooCommerce.",
     cover: { src: "/media/work/masterbean-cover.webp", alt: "Original MasterBean coffee website design from the project archive", width: 1039, height: 780 },
@@ -99,6 +152,8 @@ export const projects: readonly CaseProject[] = [
   },
   {
     id: "rubinrub", slug: "rubinrub", title: "RubinRub", industry: "Gourmet café", scope: "WordPress website, promotional design & custom internal dashboard", disciplines: ["design", "development"],
+    workOrder: 4, featuredInCarousel: true, presentationMode: "business",
+    categories: ["custom-development", "business-websites", "creative-marketing"],
     summary: "An established cafe identity carried into a WordPress website, promotional visuals and a custom dashboard for daily operations.",
     introduction: "RubinRub already had a brand identity. The project translated that established character into a WordPress website and promotional visuals shaped around the cafe’s aesthetic and values. A custom internal dashboard supports expense and purchase tracking, stock management and dish costing.",
     cover: { src: "/media/work/rubinrub-cover.webp", alt: "Original RubinRub gourmet café website design", width: 1200, height: 1321 },
@@ -114,9 +169,11 @@ export const projects: readonly CaseProject[] = [
   },
   {
     id: "btx-outlet", slug: "btx-outlet", title: "BTX Outlet", industry: "Clothing retail & wholesale", scope: "Branding, product photography & OpenCart e-commerce", disciplines: ["design", "development", "ecommerce"],
+    workOrder: 12, presentationMode: "identity", coverPosition: "center",
+    categories: ["ecommerce", "brand-identity", "creative-marketing"],
     summary: "A refreshed retail identity, original product photography and an OpenCart storefront.",
     introduction: "BTX Outlet connects clothing retail and wholesale with a recognizable visual presentation. The original portfolio documents logo redesign, digital and print materials, product photoshoots and an e-commerce website built on OpenCart.",
-    cover: { src: "/media/work/btx-outlet-cover.webp", alt: "BTX Outlet retail branding presentation from the original project archive", width: 1400, height: 639 },
+    cover: { src: "/media/archive/btx-outlet/billboard.webp", alt: "BTX Outlet seasonal retail billboard campaign presentation", width: 1200, height: 707 },
     caseHero: { src: "/media/archive/btx-outlet/black-friday.webp", alt: "BTX Outlet Black Friday campaign with dark ornamental imagery and pink balloons", width: 1200, height: 628 },
     introVideo: { src: "/media/projects/btx-outlet-intro.mp4", poster: "/media/projects/btx-outlet-intro-poster.webp", logo: "/media/projects/btx-outlet-logo.svg", width: 854, height: 480 },
     introPlacement: 0,
@@ -129,6 +186,8 @@ export const projects: readonly CaseProject[] = [
   },
   {
     id: "stefanel-riga", slug: "stefanel-riga", title: "Stefanel Riga", industry: "Fashion retail", scope: "Visual merchandising, retail design & marketing materials", disciplines: ["design"],
+    workOrder: 13, presentationMode: "creative", coverPosition: "center",
+    categories: ["creative-marketing"],
     summary: "In-store visual merchandising and marketing design for a fashion retail environment.",
     introduction: "Stefanel Riga is retail and creative work: in-store visual merchandising, product presentation and print and digital marketing materials. It shows another side of the design practice, shaped by physical space and a fashion brand’s existing identity.",
     cover: { src: "/media/work/stefanel-riga-cover.webp", alt: "Original Stefanel Riga fashion retail presentation", width: 1600, height: 1060 },
@@ -141,6 +200,8 @@ export const projects: readonly CaseProject[] = [
   },
   {
     id: "numoscape", slug: "numoscape", title: "Numoscape", industry: "Numerology & personal reflection", scope: "Platform design, custom calculations & payment integration", disciplines: ["design", "development"],
+    workOrder: 6, featuredInCarousel: true, presentationMode: "business",
+    categories: ["custom-development"],
     summary: "A numerology platform connecting personal readings, calculation tools and paid access in one considered interface.",
     introduction: "Numoscape brings a range of numerology calculations into a connected digital product. The work combines a calm visual presentation with date-based readings, distinct tool routes and an account flow leading to paid access.",
     cover: { src: "/media/work/numoscape-personal-reading.jpg", alt: "Numoscape personal numerology reading interface with birth-date input and warm editorial design", width: 1558, height: 863 },
@@ -153,6 +214,8 @@ export const projects: readonly CaseProject[] = [
   },
   {
     id: "dexicon", slug: "dexicon", title: "Dexicon", industry: "Business presentation", scope: "Business website design", disciplines: ["design"],
+    workOrder: 11, presentationMode: "business",
+    categories: ["business-websites"],
     summary: "A focused business website design with a clear company offer, structured information and a blue-and-gold visual direction.",
     introduction: "Dexicon is a web design project for a business presentation website. The design translates the company's offer into a clear opening statement, an explanation of its operating model and visible contact information.",
     cover: { src: "/media/work/dexicon-homepage-design.jpg", alt: "Dexicon business homepage design with dark blue backgrounds, gold accents and structured company information", width: 612, height: 1600 },
@@ -162,6 +225,25 @@ export const projects: readonly CaseProject[] = [
     ],
   },
 ];
-export const workProjects: readonly CaseProject[] = ["ilab", "rubinrub", "masterbean", "numoscape", "seoquill", "frio-estrella", "fixmobile", "latvir", "dexicon", "btx-outlet", "stefanel-riga"].map(id => projects.find(project => project.id === id)!);
-export const carouselProjects: readonly CaseProject[] = workProjects.filter(project => project.id !== "ilab" && project.id !== "stefanel-riga");
+export const workProjects: readonly CaseProject[] = [...projects].sort((a, b) => a.workOrder - b.workOrder);
+export const carouselProjects: readonly CaseProject[] = workProjects.filter(project => project.featuredInCarousel);
 export function getProject(slug: string) { return projects.find(project => project.slug === slug); }
+export function getRelatedProjects(currentId: string, limit = 4): readonly CaseProject[] {
+  const current = projects.find(project => project.id === currentId);
+  const others = workProjects.filter(project => project.id !== currentId);
+  if (!current) return others.slice(0, limit);
+  const currentSet = new Set(current.categories);
+  return [...others].sort((a, b) => {
+    const sharedA = a.categories.filter(cat => currentSet.has(cat)).length;
+    const sharedB = b.categories.filter(cat => currentSet.has(cat)).length;
+    return sharedB - sharedA || a.workOrder - b.workOrder;
+  }).slice(0, limit);
+}
+export function getAdjacentProjects(currentId: string) {
+  const index = workProjects.findIndex(project => project.id === currentId);
+  if (index < 0) return { previous: null, next: null };
+  return {
+    previous: workProjects[(index - 1 + workProjects.length) % workProjects.length],
+    next: workProjects[(index + 1) % workProjects.length],
+  };
+}

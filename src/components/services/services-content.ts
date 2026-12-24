@@ -12,6 +12,11 @@ export const identityDeliverables = ["Logo design and refinement", "Visual ident
 export const webDeliverables = ["Website structure and content priorities", "Visual direction and typography", "Responsive interface design", "Clear navigation and hierarchy", "Inquiry and purchase journeys", "Redesign of an existing website"] as const;
 
 export const identityBrands = [
+  { name: "DAKIFLIS", images: [
+    { src: "/media/work/dakiflis-business-cards.webp", width: 1248, height: 832, alt: "DAKIFLIS printed matte business cards on dark basalt slate" },
+    { src: "/media/work/dakiflis-logo-showcase.webp", width: 1248, height: 832, alt: "DAKIFLIS logo showcase debossed on honed warm limestone tile" },
+    { src: "/media/work/dakiflis-desktop.webp", width: 1440, height: 1000, alt: "DAKIFLIS architectural tiling website carrying the brand identity" },
+  ] },
   { name: "FixMobile", images: [
     { src: "/media/work/fixmobile-business-cards.webp", width: 1338, height: 1338, alt: "FixMobile business cards carrying the redesigned identity" },
     { src: "/media/work/fixmobile-logo-showcase.webp", width: 768, height: 512, alt: "FixMobile logo and visual identity presentation" },
