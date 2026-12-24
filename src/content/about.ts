@@ -1,38 +1,135 @@
+export const independentPractice = {
+  dates: "2015–Present",
+  role: "Independent Web Designer, Developer & Brand Designer",
+  location: "Riga, Latvia · Remote-ready",
+  summary:
+    "For over a decade I have worked directly with business owners and teams to take ideas from early positioning and visual identity all the way to live websites, online stores, and tailored web applications.",
+  highlights: [
+    "Custom business websites, service architectures, and responsive interfaces built with React, Next.js, TypeScript, and GSAP alongside WordPress, WooCommerce, and PrestaShop.",
+    "Complete brand identities, logos, packaging, and digital/print assets designed to stay consistent from storefront to screen.",
+    "Practical technical SEO, performance tuning, and ongoing iteration so a website keeps earning its place after launch.",
+  ],
+} as const;
+
 export const career = [
   {
-    dates: "2015–Present", role: "Freelance Web Developer & Brand/UI Designer", organization: "Remote / Self-Employed",
-    responsibilities: ["Responsive websites with WordPress, WooCommerce, PrestaShop and other CMS platforms, with more recent work in React and Next.js.", "Brand identities, logos and visual materials across websites, packaging and print. Content and interface flows shaped around clarity, usability and performance."],
+    dates: "2024–2025",
+    role: "Web Developer",
+    organization: "Create and Scribe OÜ",
+    location: "Riga",
+    responsibilities: [
+      "Built and maintained client websites and landing pages focused on performance, usability, and visual consistency across CMS and custom HTML, CSS/SASS, and JavaScript environments.",
+      "Designed and ran a custom Airtable project and task management workflow to streamline team coordination.",
+    ],
   },
   {
-    dates: "2024–2025", role: "Web Developer", organization: "Create and Scribe EO", location: "Riga",
-    responsibilities: ["Client websites and landing pages focused on performance, usability and visual consistency, using HTML, CSS/SASS and JavaScript in CMS and custom environments.", "A custom Airtable project and task management setup supporting team coordination and workflow."],
+    dates: "2019–2020",
+    role: "Web Content & Marketing Assistant",
+    organization: "Litada SIA",
+    location: "Riga",
+    responsibilities: [
+      "Designed and built responsive product landing pages, managed CMS content, and kept visual presentation consistent across campaigns.",
+      "Produced digital marketing visuals, product highlights, and supporting assets for online channels.",
+    ],
   },
   {
-    dates: "2021–2023", role: "Client Onboarding & Customer Support Specialist", organization: "Nets Denmark A/S Lietuvos filialas", location: "Remote / Vilnius",
-    responsibilities: ["Helped clients with digital-payment setup, platform access and customer inquiries, with attention to accuracy, clarity and compliance.", "Risk and AML screening, verification, internal documentation and process improvements."],
+    dates: "2006–2018",
+    role: "Business & Digital Operations Manager",
+    organization: "BalticTex SIA",
+    location: "Riga",
+    responsibilities: [
+      "Owned marketing and product visuals, company website updates, and designed the interface for an internal stock management application.",
+      "Managed day-to-day operations across sales, logistics, and suppliers — building a practical understanding of how real businesses work behind the website.",
+    ],
+  },
+] as const;
+
+export const principles = [
+  {
+    title: "Engineering mindset",
+    description: "Focused on clear structure, maintainable architecture, and decisions that hold up as a business grows.",
   },
   {
-    dates: "2019–2020", role: "Web Content & Marketing Assistant", organization: "Litada", location: "Riga",
-    responsibilities: ["Product landing pages, responsive presentation, CMS content, image preparation and layout consistency.", "Digital marketing campaign visuals, product highlights and delivery of supporting assets."],
+    title: "Detail-oriented",
+    description: "Attentive to typography, spacing, responsiveness, and the small interaction details people actually feel.",
   },
   {
-    dates: "2008–2018", role: "Business & Digital Operations Manager", organization: "BalticTex SIA", location: "Riga",
-    responsibilities: ["Marketing and product visuals, company website content and layout, and interfaces for a stock management system and internal application.", "Daily operations across sales, logistics and suppliers, alongside business development and workflow improvements with digital tools."],
+    title: "Curious & self-driven",
+    description: "Continuously testing new tools, front-end techniques, and practical AI workflows to build sharper work.",
+  },
+  {
+    title: "Bridging design, code & business",
+    description: "One person from commercial goals and visual direction through production implementation — no handoff gaps.",
   },
 ] as const;
 
 export const expertise = [
-  { title: "Identity & interface", description: "Visual identities, UI/UX, packaging and print.", tools: "Figma, Axure RP, Photoshop, Illustrator, InDesign and After Effects." },
-  { title: "Web development", description: "Responsive interfaces, custom functionality and motion.", tools: "HTML, CSS/SASS, JavaScript, React, Next.js and GSAP." },
-  { title: "Commerce & content", description: "Online stores, content systems and structured product experiences.", tools: "WordPress, WooCommerce, PrestaShop, Shopify and Firebase." },
-  { title: "Business & workflow", description: "Practical operations, coordination and clear project information.", tools: "Airtable, Notion, ClickUp, Trello, Miro, Lucidchart and GitHub." },
+  {
+    title: "Brand & interface design",
+    description: "Visual identities, UI/UX systems, packaging, and digital or print materials.",
+    tools: "Figma · Axure RP · Photoshop · Illustrator · InDesign · After Effects",
+  },
+  {
+    title: "Front-end & custom development",
+    description: "Responsive interfaces, custom interactive features, and purposeful motion.",
+    tools: "HTML · CSS/SASS · JavaScript · TypeScript · React · Next.js · GSAP",
+  },
+  {
+    title: "E-commerce & CMS platforms",
+    description: "Online stores, structured product catalogs, and tailored content systems.",
+    tools: "WordPress · WooCommerce · PrestaShop · Shopify · Firebase",
+  },
+  {
+    title: "AI tools & rapid prototyping",
+    description: "Visual concept exploration, asset iteration, and practical AI assistant integrations.",
+    tools: "ChatGPT · Midjourney · Firefly · Runway · Krea · Sora",
+  },
+  {
+    title: "Workflow & operations",
+    description: "Clear project structure, practical documentation, and direct client communication.",
+    tools: "Airtable · Notion · ClickUp · Trello · Miro · Lucidchart · GitHub",
+  },
+] as const;
+
+export const aboutWorkProof = [
+  {
+    slug: "ilab",
+    title: "iLab",
+    caption: "Repair service website, parts catalog & technical SEO",
+    image: "/media/work/ilab-desktop.webp",
+    alt: "iLab repair service website interface",
+    width: 1440,
+    height: 1000,
+  },
+  {
+    slug: "masterbean",
+    title: "MasterBean",
+    caption: "Coffee brand identity, packaging & WooCommerce store",
+    image: "/media/work/masterbean-bags.webp",
+    alt: "MasterBean coffee packaging and brand identity",
+    width: 1536,
+    height: 1024,
+  },
+  {
+    slug: "rubinrub",
+    title: "RubinRub",
+    caption: "Café website, promotional design & operations dashboard",
+    image: "/media/work/rubinrub-cover.webp",
+    alt: "RubinRub gourmet café website design",
+    width: 1200,
+    height: 1321,
+  },
 ] as const;
 
 export const education = [
-  { dates: "2023–2024", title: "Front-End Developer Program", institution: "TeachMeSkills", location: "Online" },
+  { dates: "2023–2024", title: "Front-End Developer Program", institution: "TeachMe Skills", location: "Online" },
   { dates: "2018", title: "Advanced HTML & CSS", institution: "WebCode Academy", location: "Online" },
-  { dates: "2001–2005", title: "Bachelor’s in Chemical Engineering", institution: "Klaipeda University", location: "Lithuania" },
+  { dates: "2001–2005", title: "Bachelor’s in Chemical Engineering", institution: "Klaipėda University", location: "Lithuania" },
   { dates: "1999–2001", title: "Corporate Administration", institution: "KVK", location: "Lithuania" },
 ] as const;
 
-export const languages = [{ name: "Russian", code: "ru" }, { name: "English", code: "en" }, { name: "Lithuanian", code: "lt" }] as const;
+export const languages = [
+  { name: "Russian", code: "ru" },
+  { name: "English", code: "en" },
+  { name: "Lithuanian", code: "lt" },
+] as const;

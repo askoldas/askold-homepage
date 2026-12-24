@@ -46,7 +46,7 @@ export function HomeEntrances({ children, className }: { children: ReactNode; cl
             const anchor = kind === "main" || kind === "shop" || kind === "identity" || kind === "selected" ? element.parentElement! : element;
             let animation: gsap.core.Tween | undefined;
             let prepared = false;
-            const fraction = kind === "identity" ? .65 : .74;
+            const fraction = kind === "identity" ? .85 : .92;
             const bounds = () => { const top = layoutTop(anchor) - window.scrollY; return { top, bottom: top + anchor.offsetHeight }; };
             const finish = () => { prepared = false; animation?.kill(); gsap.set(targets, { clearProps: "opacity,transform" }); };
             const prepare = () => {
@@ -55,13 +55,13 @@ export function HomeEntrances({ children, className }: { children: ReactNode; cl
               if ((view.bottom > 0 && view.top < innerHeight) || (painted.bottom > 0 && painted.top < innerHeight)) return;
               animation?.kill();
               const image = kind === "main" || kind === "shop";
-              gsap.set(element, { y: view.bottom <= 0 ? -settings.y : settings.y, opacity: image || kind === "action" ? 1 : .2 });
+              gsap.set(element, { y: view.bottom <= 0 ? -settings.y : settings.y, opacity: image || kind === "action" ? 1 : .25 });
               prepared = true;
             };
             const enter = () => {
               const view = bounds();
               // Live layout guards stale callbacks during upstream hero measurement.
-              if (!prepared || document.body.style.position === "fixed" || view.top >= innerHeight * fraction + 1 || view.bottom <= innerHeight * (1 - fraction) - 1) return;
+              if (!prepared || document.body.style.position === "fixed" || view.top >= innerHeight * fraction + 2 || view.bottom <= innerHeight * (1 - fraction) - 2) return;
               prepared = false;
               animation?.kill();
               if (targets.some(target => target === document.activeElement || target.contains(document.activeElement))) { finish(); return; }
@@ -73,7 +73,7 @@ export function HomeEntrances({ children, className }: { children: ReactNode; cl
             const exit = ScrollTrigger.create({ start: () => layoutTop(anchor) - innerHeight - settings.y - 2, end: () => layoutTop(anchor) + anchor.offsetHeight + settings.y + 2, onLeave: prepare, onLeaveBack: prepare });
             entries.push({ anchor, targets, finish, refresh: () => {
               const view = bounds();
-              if (prepared && view.top < innerHeight * .6 && view.bottom > innerHeight * .4) finish();
+              if (prepared && view.top < innerHeight && view.bottom > 0) enter();
               else prepare();
               entry.refresh(); exit.refresh();
             }, cleanup: () => { animation?.kill(); entry.kill(); exit.kill(); gsap.set(targets, { clearProps: "opacity,transform" }); } });

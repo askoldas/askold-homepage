@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ArrowUpRight } from "@/components/site/arrow-up-right";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -39,6 +40,7 @@ function focusApproachHeading(destination: HTMLElement) {
 }
 
 export function Header() {
+  const pathname = usePathname();
   const disclosure = useRef<HTMLDetailsElement>(null);
   const summary = useRef<HTMLElement>(null);
   const header = useRef<HTMLElement>(null);
@@ -61,8 +63,9 @@ export function Header() {
   function links() {
     const close = () => { if (disclosure.current) disclosure.current.open = false; };
     return <>
-      <a href={WORK} onClick={close}>Work</a>
-      <a href="/services" onClick={close}>Services</a>
+      <Link href={WORK} onClick={close} aria-current={pathname === "/work" || pathname?.startsWith("/work/") ? "page" : undefined}>Work</Link>
+      <Link href="/services" onClick={close} aria-current={pathname === "/services" ? "page" : undefined}>Services</Link>
+      <Link href="/about" onClick={close} aria-current={pathname === "/about" ? "page" : undefined}>About</Link>
       <a href={EMAIL} onClick={close}>Contact <span aria-hidden="true"><ArrowUpRight /></span></a>
     </>;
   }

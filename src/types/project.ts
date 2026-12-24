@@ -1,5 +1,16 @@
 export type ProjectDiscipline = "design" | "development" | "ecommerce" | "seo" | "optimization";
 
+export type WorkCategoryId =
+  | "all"
+  | "custom-development"
+  | "business-websites"
+  | "ecommerce"
+  | "brand-identity"
+  | "creative-marketing";
+
+export type ProjectCategory = Exclude<WorkCategoryId, "all">;
+export type CasePresentationMode = "systems" | "identity" | "creative" | "business";
+
 export interface ProjectEvidence {
   title: string;
   source: string;
@@ -29,6 +40,14 @@ export interface Project {
   title: string;
   summary: string;
   disciplines: readonly ProjectDiscipline[];
+  categories: readonly ProjectCategory[];
+  presentationMode?: CasePresentationMode;
+  workOrder: number;
+  featuredInCarousel?: boolean;
+  coverPosition?: string;
+  year?: string;
+  role?: string;
+  stack?: readonly string[];
   websiteUrl?: string;
   cover?: ProjectImage;
   evidence?: readonly ProjectEvidence[];

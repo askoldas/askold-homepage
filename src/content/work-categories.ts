@@ -1,9 +1,16 @@
-// Presentation categories reflect the documented scope of each project, independently of broad discipline tags.
-export const workCategories = [
-  { id: "all", title: "All work", projects: [] },
-  { id: "custom-development", title: "Custom development", projects: ["ilab", "frio-estrella", "fixmobile", "seoquill", "rubinrub", "numoscape"] },
-  { id: "business-websites", title: "Business websites", projects: ["ilab", "frio-estrella", "latvir", "rubinrub", "dexicon"] },
-  { id: "ecommerce", title: "E-commerce", projects: ["ilab", "fixmobile", "masterbean", "btx-outlet"] },
-  { id: "brand-identity", title: "Brand identity", projects: ["fixmobile", "seoquill", "masterbean", "btx-outlet"] },
-  { id: "creative-marketing", title: "Creative & marketing", projects: ["masterbean", "rubinrub", "fixmobile", "btx-outlet", "stefanel-riga"] },
+import type { WorkCategoryId } from "@/types/project";
+
+export interface WorkCategory {
+  id: WorkCategoryId;
+  title: string;
+}
+
+// Membership is derived directly from each project's `categories` in `src/content/projects.ts`.
+export const workCategories: readonly WorkCategory[] = [
+  { id: "all", title: "All work" },
+  { id: "custom-development", title: "Custom development" },
+  { id: "business-websites", title: "Business websites" },
+  { id: "ecommerce", title: "E-commerce" },
+  { id: "brand-identity", title: "Brand identity" },
+  { id: "creative-marketing", title: "Creative & marketing" },
 ] as const;
