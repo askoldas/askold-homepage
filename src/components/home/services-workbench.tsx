@@ -10,6 +10,7 @@ const groups = [
   { word: "Brand", title: "Brand identity & visual design", description: "A recognizable identity, from your logo and typography to digital and print materials.", ids: ["brand-identity"] },
   { word: "Web", title: "Web design & redesign", description: "A distinctive website shaped around your audience, content and next step.", ids: ["design"] },
   { word: "Build", title: "Custom development & e-commerce", description: "Websites, online shops and web applications built around how your business works.", ids: ["development", "ecommerce", "applications"] },
+  { word: "Automate", title: "AI integration & automation", description: "Practical AI assistants, automated data pipelines and smart workflows integrated directly into your site and operations.", ids: ["ai-integration"] },
   { word: "Improve", title: "SEO, optimization & ongoing support", description: "Clearer structure, better performance and practical improvements as your business changes.", ids: ["seo-performance", "support"] },
 ] as const;
 

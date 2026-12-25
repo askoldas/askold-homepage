@@ -242,6 +242,58 @@
   color: var(--color-muted);
 }
 
+/* AI workflow callout band inside capabilities */
+.aiWorkflow {
+  margin-top: clamp(64px, 7vw, 96px);
+  padding: clamp(36px, 4.5vw, 56px);
+  background: #1b1915;
+}
+.aiHeader {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 24px 64px;
+  align-items: end;
+}
+.aiHeader h3 {
+  font-family: var(--font-editorial);
+  font-size: clamp(36px, 4.2vw, 60px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -.03em;
+}
+.aiHeader p {
+  font-size: 18px;
+  line-height: 1.6;
+  max-width: 52ch;
+  color: var(--color-ink);
+}
+.aiGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px 40px;
+  margin-top: clamp(36px, 4vw, 52px);
+}
+.aiCard h4 {
+  font-family: var(--font-editorial);
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 1.12;
+  color: var(--color-gold);
+  margin: 0;
+}
+.aiCard p {
+  margin-top: 14px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--color-muted);
+}
+.aiLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 36px;
+  margin-top: 36px;
+}
+
 /* Selected background & education */
 .background { background: #11110f; }
 .sectionHeading {
@@ -363,10 +415,11 @@
 @media (max-width: 960px) {
   .hero { grid-template-columns: 1fr; gap: 48px; }
   .portrait { justify-self: start; width: min(100%, 380px); }
-  .practiceHeader, .capabilitiesHeader, .capabilitiesSplit, .sectionHeading {
+  .practiceHeader, .capabilitiesHeader, .capabilitiesSplit, .sectionHeading, .aiHeader {
     grid-template-columns: 1fr;
     gap: 32px;
   }
+  .aiGrid { grid-template-columns: 1fr; gap: 28px; }
   .proofStrip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 

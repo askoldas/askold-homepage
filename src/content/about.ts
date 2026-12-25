@@ -1,6 +1,6 @@
 export const independentPractice = {
   dates: "2015–Present",
-  role: "Independent Web Designer, Developer & Brand Designer",
+  role: "Independent Design Engineer & Brand Designer",
   location: "Riga, Latvia · Remote-ready",
   summary:
     "For over a decade I have worked directly with business owners and teams to take ideas from early positioning and visual identity all the way to live websites, online stores, and tailored web applications.",
@@ -66,30 +66,52 @@ export const principles = [
 export const expertise = [
   {
     title: "Brand & interface design",
-    description: "Visual identities, UI/UX systems, packaging, and digital or print materials.",
+    description: "Visual identities, UI/UX systems, design direction, packaging, and digital or print materials.",
     tools: "Figma · Axure RP · Photoshop · Illustrator · InDesign · After Effects",
   },
   {
     title: "Front-end & custom development",
-    description: "Responsive interfaces, custom interactive features, and purposeful motion.",
-    tools: "HTML · CSS/SASS · JavaScript · TypeScript · React · Next.js · GSAP",
+    description: "Responsive interfaces, custom functionality, purposeful motion, technical SEO, and performance optimization.",
+    tools: "HTML · CSS/SASS · JavaScript · TypeScript · React · Next.js · GSAP · Tailwind CSS",
   },
   {
     title: "E-commerce & CMS platforms",
-    description: "Online stores, structured product catalogs, and tailored content systems.",
-    tools: "WordPress · WooCommerce · PrestaShop · Shopify · Firebase",
+    description: "Online stores, structured product catalogs, compatibility finders, and tailored content systems.",
+    tools: "WordPress · WooCommerce · PrestaShop · Shopify · OpenCart · Firebase",
   },
   {
-    title: "AI tools & rapid prototyping",
-    description: "Visual concept exploration, asset iteration, and practical AI assistant integrations.",
-    tools: "ChatGPT · Midjourney · Firefly · Runway · Krea · Sora",
+    title: "AI workflows, prototyping & integrations",
+    description: "Agentic coding workflows, rapid interactive prototyping, visual exploration, and practical website assistants.",
+    tools: "Claude Code · Codex · Antigravity · Midjourney · Adobe Firefly · Runway · Krea · Sora · Workflow automation",
   },
   {
     title: "Workflow & operations",
-    description: "Clear project structure, practical documentation, and direct client communication.",
+    description: "Clear project structure, practical documentation, custom internal tools, and direct client communication.",
     tools: "Airtable · Notion · ClickUp · Trello · Miro · Lucidchart · GitHub",
   },
 ] as const;
+
+export const aiWorkflow = {
+  heading: "AI in my workflow.",
+  lead: "AI speeds up exploration, prototyping, and routine implementation—while positioning, visual judgment, architecture, and every final decision stay human-led.",
+  pillars: [
+    {
+      title: "Faster visual & concept exploration",
+      description:
+        "Testing art direction, imagery treatments, and layout ideas early with generative tools and working interactive prototypes—so you react to real directions instead of abstract slides.",
+    },
+    {
+      title: "AI-assisted engineering, human-led craft",
+      description:
+        "Using AI coding workflows to accelerate scaffolding, refactoring, and data tooling frees more time for typography, responsiveness, accessibility, and the details users actually feel.",
+    },
+    {
+      title: "Practical AI features for clients",
+      description:
+        "Adding focused conversational assistants (as on FRIO ESTRELLA and LATVIR), guided estimate flows, and automated multi-source data pipelines (as on Info Man) where they genuinely save time.",
+    },
+  ],
+} as const;
 
 export const aboutWorkProof = [
   {

@@ -6,7 +6,7 @@ import { ContactActions } from "@/components/contact/contact-actions";
 import styles from "./site-shell.module.css";
 
 export function Footer({ homeActionBar = false }: { homeActionBar?: boolean }) {
-  const description = "Independent web design & development.";
+  const description = "Independent design engineering.";
   const links = () => <><Link href="/work">Work</Link><Link href="/services">Services</Link><Link href="/about">About</Link><Link href="/#contact">Contact</Link></>;
   return <footer className={`${styles.footer} container`} data-home-actions={homeActionBar ? "true" : undefined}>
     <div className={styles.top}><Link className={styles.name} href="/">Askold Makrikov</Link><nav aria-label="Footer navigation">{links()}</nav></div>

@@ -4,6 +4,7 @@ export const serviceDirectory = [
   { id: "development", title: "Custom web development" },
   { id: "ecommerce", title: "E-commerce" },
   { id: "applications", title: "Web applications" },
+  { id: "ai-integration", title: "AI integration & automation" },
   { id: "seo-performance", title: "SEO & performance" },
   { id: "support", title: "Ongoing support" },
 ] as const;
@@ -73,11 +74,52 @@ export const technicalServices: readonly TechnicalService[] = [
     description: "Purpose-built tools for workflows a standard website cannot handle.",
     fit: "Ordering workflows, client portals, dashboards and internal tools.",
     deliverables: ["Workflow and interface planning", "Custom interactive functionality", "Maintainable implementation and handover"],
-    proofs: [{ href: "/work/seoquill", title: "SeoQuill — content ordering", image: { src: "/media/work/seoquill-order.webp", width: 1600, height: 2436, alt: "SeoQuill content-ordering page" } }],
+    proofs: [
+      { href: "/work/seoquill", title: "SeoQuill — content ordering", image: { src: "/media/work/seoquill-order.webp", width: 1600, height: 2436, alt: "SeoQuill content-ordering page" } },
+      { href: "/work/rubinrub", title: "RubinRub — operations dashboard", image: { src: "/media/work/rubinrub-dashboard-dishes.jpg", width: 1600, height: 955, alt: "RubinRub internal dashboard for dishes and menu pricing" } },
+    ],
   },
 ] as const;
 
+export const aiAutomationOffer = {
+  id: "ai-integration",
+  number: "06",
+  title: "AI integration & automation",
+  statement: "Practical intelligence, built into how your business works.",
+  description:
+    "Focused AI assistants, automated data flows and connected operational tools that remove repetitive work—designed with clear guardrails and direct human handoff.",
+  areas: [
+    {
+      title: "Customer & lead AI assistants",
+      description:
+        "Conversational website assistants grounded in your real services, pricing logic and FAQs—answering recurring questions while keeping direct contact one click away.",
+    },
+    {
+      title: "Automated data & content pipelines",
+      description:
+        "Scheduled collection, normalization and live publication of external feeds and public datasets so dashboards and listings stay current without manual upkeep.",
+    },
+    {
+      title: "Internal workflow automation",
+      description:
+        "Connecting forms, Airtable, notifications, quote calculators and AI-assisted processing to streamline everyday team operations and client onboarding.",
+    },
+  ],
+  proofs: [
+    {
+      href: "/work/infoman",
+      title: "Info Man — automated public-data platform",
+      image: { src: "/media/work/infoman-desktop.webp", width: 1440, height: 1000, alt: "Info Man automated Lithuanian public-data platform" },
+    },
+    {
+      href: "/work/frio-estrella",
+      title: "FRIO ESTRELLA — interactive estimate & AI assistant",
+      image: { src: "/media/work/frio-desktop.webp", width: 1440, height: 1000, alt: "FRIO ESTRELLA service website with interactive estimate calculator and AI chatbot" },
+    },
+  ],
+} as const;
+
 export const improvementServices = [
-  { id: "seo-performance", number: "06", title: "SEO & performance", description: "A clearer path for people and search engines, with improvements grounded in the site you have.", deliverables: ["Technical SEO, metadata and structured data", "Content architecture and internal linking", "Core Web Vitals and loading performance", "Search Console, analytics setup and data-informed improvements"] },
-  { id: "support", number: "07", title: "Ongoing support", description: "A consistent partner for maintenance, new features and the next stage of your website.", deliverables: ["Maintenance, updates and troubleshooting", "Content, interface and functionality updates", "Planned improvements as the business evolves"] },
+  { id: "seo-performance", number: "07", title: "SEO & performance", description: "A clearer path for people and search engines, with improvements grounded in the site you have.", deliverables: ["Technical SEO, metadata and structured data", "Content architecture and internal linking", "Core Web Vitals and loading performance", "Search Console, analytics setup and data-informed improvements"] },
+  { id: "support", number: "08", title: "Ongoing support", description: "A consistent partner for maintenance, new features and the next stage of your website.", deliverables: ["Maintenance, updates and troubleshooting", "Content, interface and functionality updates", "Planned improvements as the business evolves"] },
 ] as const;
