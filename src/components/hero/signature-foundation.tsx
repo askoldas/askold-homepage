@@ -445,12 +445,12 @@ function SignatureHero() {
       <div className={styles.stage} ref={stage}>
         <div className={styles.composition} ref={composition}>
         <div className={styles.copy} ref={copy}>
-          <h1 id="hero-heading" className={styles.srOnly}>Askold Makrikov — independent web designer and developer.</h1>
+          <h1 id="hero-heading" className={styles.srOnly}>Askold Makrikov — independent design engineer.</h1>
           <div className={styles.title} aria-hidden="true">
             <div className={styles.intro}><span ref={firstLine}>Hello, I&apos;m</span><span ref={secondLine}>Askold.</span></div>
           </div>
           <div className={styles.description}>
-            <p ref={initialDescription}>Independent web design &amp; development.</p>
+            <p ref={initialDescription}>Independent design engineering.</p>
             <p ref={finalDescription} className={styles.finalDescription}>Websites built for your business.</p>
           </div>
         </div>

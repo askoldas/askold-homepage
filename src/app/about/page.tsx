@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   aboutWorkProof,
+  aiWorkflow,
   career,
   education,
   expertise,
@@ -16,8 +17,8 @@ import { jsonLd, pageMetadata, siteOrigin } from "@/lib/seo";
 import styles from "./page.module.css";
 
 export const metadata = pageMetadata(
-  "About Askold — independent web designer & developer",
-  "Meet Askold Makrikov, an independent web designer, developer and visual identity designer in Riga. Over a decade connecting business reality, design craft and custom engineering.",
+  "About Askold — independent design engineer",
+  "Meet Askold Makrikov, an independent design engineer and visual identity designer in Riga. Over a decade connecting business reality, interface craft and custom web engineering.",
   "/about",
 );
 
@@ -28,7 +29,7 @@ export default function AboutPage() {
     name: "Askold Makrikov",
     url: `${siteOrigin}/about`,
     image: `${siteOrigin}/media/about/askold-portrait.webp`,
-    jobTitle: "Independent web designer, developer and visual identity designer",
+    jobTitle: "Independent design engineer and visual identity designer",
     homeLocation: { "@type": "City", name: "Riga, Latvia" },
     knowsLanguage: languages.map(language => language.code),
   };
@@ -46,8 +47,9 @@ export default function AboutPage() {
               meets curiosity.
             </h1>
             <p className={styles.heroLead}>
-              I&apos;m Askold Makrikov, an independent web designer, developer, and visual identity
-              designer based in Riga, working directly with clients locally and remotely.
+              I&apos;m Askold Makrikov, an independent design engineer and visual identity designer
+              based in Riga—bringing brand direction, interface craft, and production code together
+              for clients locally and remotely.
             </p>
             <p className={styles.heroMeta}>Riga, Latvia · Remote-ready · Independent since 2015</p>
             <div className={styles.heroActions}>
@@ -159,6 +161,29 @@ export default function AboutPage() {
                   </article>
                 ))}
               </div>
+            </div>
+          </div>
+
+          <div className={styles.aiWorkflow}>
+            <div className={styles.aiHeader}>
+              <h3>{aiWorkflow.heading}</h3>
+              <p>{aiWorkflow.lead}</p>
+            </div>
+            <div className={styles.aiGrid}>
+              {aiWorkflow.pillars.map(pillar => (
+                <article key={pillar.title} className={styles.aiCard}>
+                  <h4>{pillar.title}</h4>
+                  <p>{pillar.description}</p>
+                </article>
+              ))}
+            </div>
+            <div className={styles.aiLinks}>
+              <Link className={styles.inlineLink} href="/services#ai-integration">
+                Explore AI integration &amp; automation <span aria-hidden="true"><ArrowUpRight /></span>
+              </Link>
+              <Link className={styles.inlineLink} href="/work/infoman">
+                See automated data platform (Info Man) <span aria-hidden="true"><ArrowUpRight /></span>
+              </Link>
             </div>
           </div>
         </section>
