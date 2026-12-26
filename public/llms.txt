@@ -1,0 +1,37 @@
+# Askold Makrikov — Independent Design Engineer
+
+> Independent design engineer and visual identity designer based in Riga, Latvia (remote-ready across Europe and worldwide). Combining brand direction, interface craft, custom web engineering, e-commerce, and practical AI integrations in one practice since 2015.
+
+- Website: https://askold.me
+- Work archive: https://askold.me/work
+- Services: https://askold.me/services
+- About & CV: https://askold.me/about
+- Contact: makrikovas@gmail.com | https://wa.me/37128878495 | https://t.me/Askoldas
+- Languages: English, Russian, Lithuanian
+
+## Core Services
+
+1. Brand identity & visual design: logos, visual systems, typography, print collateral, and packaging.
+2. Web design & redesign: information architecture, responsive UI/UX, and editorial visual direction.
+3. Custom web development: React, Next.js, TypeScript, GSAP, Tailwind CSS, and custom admin systems.
+4. E-commerce: custom storefronts, compatibility finders, WooCommerce, and B2B/retail catalogs.
+5. Web applications: internal operations dashboards, recipe-costing tools, client portals, and ordering workflows.
+6. AI integration & automation: grounded website AI assistants, automated multi-source data pipelines, AI-assisted parsing, and workflow automation.
+7. SEO & performance: technical SEO, bilingual hreflang, JSON-LD structured data, Core Web Vitals, crawl health, and AI search discoverability.
+8. Ongoing support: post-launch iteration, performance tuning, and feature development.
+
+## Selected Case Studies
+
+- [iLab](https://askold.me/work/ilab) (2025–2026, Lead Design Engineer): Bilingual (LV/RU) device repair platform (https://ilab.lv), custom retail & B2B repair-parts store (https://shop.ilab.lv), and React + Firestore custom admin panel. Verified audits: 96 Mobile Performance, 97 Accessibility, 100 Best Practices, 100 SEO, 3/3 Agentic browsing, 99 Ahrefs Health Score, 89 AI Discoverability Score, and +270.6% YoY active users.
+- [Info Man](https://askold.me/work/infoman) (2026, Design Engineer): Automated Lithuanian public-data platform (https://infoman.lt, EN at https://infoman.lt/en) built with ASP.NET Core, automated data pipelines, AI-assisted parsing, dark/light themes, and PWA support across 35+ civic datasets.
+- [DAKIFLIS](https://askold.me/work/dakiflis) (2026, Design Engineer & Brand Designer): Geometric brand identity, printed business cards, and bilingual Norwegian/English Next.js website (https://dakiflis.no) for an architectural tiling specialist in Oslo.
+- [Numoscape](https://askold.me/work/numoscape) (2025, Product & Design Engineer): Bilingual numerology web product (https://numoscape.com) built with Next.js, Supabase authentication, a custom deterministic calculation engine, and Stripe payments.
+- [FRIO ESTRELLA](https://askold.me/work/frio-estrella) (2026, Design & Development): Five-language Next.js HVAC platform (https://frioestrella.com) for a multi-regional company operating in Spain, Latvia, and Germany, with an interactive price estimator and live Estrella AI consultant.
+- [RubinRub](https://askold.me/work/rubinrub) (2024, Web Designer & Developer): Gourmet café WordPress website, promotional visuals, and a custom React + Supabase back-office app for inventory, automated dish costing, menu planning, and profit tracking.
+- [MasterBean](https://askold.me/work/masterbean) (2024, Brand & Web Designer): Coffee brand identity, burlap and retail bag packaging, and WordPress WooCommerce online store.
+- [FixMobile](https://askold.me/work/fixmobile) (2023, Brand & Product Designer, Developer): Brand identity redesign, retail/print collateral, and a custom React + Supabase online store with admin panel.
+- [SeoQuill](https://askold.me/work/seoquill) (2024, Product Designer & Developer): Brand identity and React + Supabase content-services platform with a complex custom ordering engine and admin panel.
+- [LATVIR](https://askold.me/work/latvir) (2025, Design & Development): Calm bilingual React service website (https://www.latvir.lv) with prominent 24/7 contact and a respectful AI assistant with privacy guardrails.
+- [Dexicon](https://askold.me/work/dexicon) (2025, Brand & Web Designer): Corporate brand direction and Next.js business presentation website.
+- [BTX Outlet](https://askold.me/work/btx-outlet) (2020, Brand & Web Designer, Developer): Retail identity redesign, seasonal campaigns, product photography, and WordPress WooCommerce store.
+- [Stefanel Riga](https://askold.me/work/stefanel-riga) (2018, Visual Merchandiser & Marketing Designer): Physical retail visual merchandising, window displays, and print/outdoor fashion marketing materials.

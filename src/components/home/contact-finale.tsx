@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { InquiryForm } from "@/components/contact/inquiry-form";
 import { ContactActions } from "@/components/contact/contact-actions";
 import styles from "./contact-finale.module.css";
@@ -10,6 +10,15 @@ interface ModalHistory { token: string; returnUrl: string }
 export function ContactFinale() {
   const panel = useRef<HTMLDialogElement>(null);
   const dismiss = useRef<() => void>(() => {});
+  const [copied, setCopied] = useState(false);
+
+  async function copyEmail() {
+    try {
+      await navigator.clipboard.writeText("makrikovas@gmail.com");
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {}
+  }
   useEffect(() => {
     const dialog = panel.current;
     if (!dialog) return;
@@ -126,7 +135,7 @@ export function ContactFinale() {
   return <><dialog className={styles.contact} ref={panel} tabIndex={-1} aria-labelledby="atelier-contact-heading">
     <button className={styles.close} type="button" onClick={() => dismiss.current()}>Close <span aria-hidden="true">&#215;</span></button>
     <div className="container"><h2 id="atelier-contact-heading">Have an idea?<br />Let&apos;s make it real.</h2>
-      <div className={styles.composition}><div className={styles.details}><p>A new website, a better shop or a specific problem to solve. Tell me what you have in mind.</p><a className={styles.email} href="mailto:makrikovas@gmail.com">makrikovas@gmail.com</a><ContactActions /></div><InquiryForm className={styles.form} /></div>
+      <div className={styles.composition}><div className={styles.details}><p>A new website, a better shop or a specific problem to solve. Tell me what you have in mind.</p><div className={styles.emailRow}><a className={styles.email} href="mailto:makrikovas@gmail.com">makrikovas@gmail.com</a><button type="button" className={styles.copyButton} onClick={copyEmail} aria-label="Copy email address makrikovas@gmail.com">{copied ? "Copied" : "Copy"}</button></div><ContactActions /></div><InquiryForm className={styles.form} /></div>
     </div>
   </dialog><noscript><p className={styles.noScript}>Start a project: <a href="mailto:makrikovas@gmail.com">makrikovas@gmail.com</a>, <a href="tel:+37128878495">Phone</a>, <a href="https://wa.me/37128878495">WhatsApp</a> or <a href="https://t.me/Askoldas">Telegram</a>.</p></noscript></>;
 }

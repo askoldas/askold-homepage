@@ -4,11 +4,14 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { contactLimits } from "@/lib/contact";
 
 const email = "makrikovas@gmail.com";
+const inquiryTopics = ["Website / Web App", "E-commerce", "Brand Identity", "AI & Automation", "SEO & Support"] as const;
+
 export function InquiryForm({ className = "" }: { className?: string }) {
   const pending = useRef(false);
   const accepted = useRef(false);
   const confirmation = useRef<HTMLDivElement>(null);
   const submission = useRef<{ fingerprint: string; id: string } | null>(null);
+  const [topic, setTopic] = useState("");
   const [sending, setSending] = useState(false);
   const [successful, setSuccessful] = useState(false);
   const [status, setStatus] = useState("");
@@ -27,6 +30,7 @@ export function InquiryForm({ className = "" }: { className?: string }) {
       const payload = {
         name: String(values.get("name") ?? "").trim(),
         email: String(values.get("email") ?? "").trim(),
+        topic,
         message: String(values.get("message") ?? "").replace(/\r\n?/g, "\n").trim(),
         website: String(values.get("website") ?? ""),
       };
@@ -58,6 +62,26 @@ export function InquiryForm({ className = "" }: { className?: string }) {
     setStatus("");
   }
   return <form className={`inquiry-form ${className}`} onSubmit={sendInquiry} onInput={editInquiry} action="/api/contact" method="post" aria-busy={sending}>
+    <fieldset className="inquiry-topics">
+      <legend>Project type (optional)</legend>
+      <div className="inquiry-topic-list">
+        {inquiryTopics.map(item => (
+          <button
+            key={item}
+            type="button"
+            className="inquiry-topic-chip"
+            aria-pressed={topic === item}
+            disabled={sending}
+            onClick={() => {
+              editInquiry();
+              setTopic(current => (current === item ? "" : item));
+            }}
+          >
+            {item}
+          </button>
+        ))}
+      </div>
+    </fieldset>
     <div className="form-pair"><div><label htmlFor="inquiry-name">Your name</label><input id="inquiry-name" name="name" autoComplete="name" readOnly={sending} required maxLength={contactLimits.name} /></div><div><label htmlFor="inquiry-email">Email address</label><input id="inquiry-email" name="email" type="email" autoComplete="email" spellCheck={false} readOnly={sending} required maxLength={contactLimits.email} /></div></div>
     <label htmlFor="inquiry-message">Tell me a little about your project</label><textarea id="inquiry-message" name="message" rows={3} readOnly={sending} required maxLength={contactLimits.message} placeholder="Your business, idea and what you would like to create…" />
     <div aria-hidden="true" style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clipPath: "inset(50%)" }}><label htmlFor="inquiry-website">Website</label><input id="inquiry-website" name="website" type="text" tabIndex={-1} autoComplete="off" maxLength={200} /></div>

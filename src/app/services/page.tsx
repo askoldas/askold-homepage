@@ -8,7 +8,7 @@ import { IdentityCarousel } from "@/components/services/identity-carousel";
 import { aiAutomationOffer, identityDeliverables, improvementServices, serviceDirectory, webDeliverables } from "@/components/services/services-content";
 import { CaseLightbox } from "@/components/work/case-lightbox";
 import { getProject, ilabAhrefsEvidence, ilabTrafficEvidence, ilabWebVitalsEvidence } from "@/content/projects";
-import { pageMetadata } from "@/lib/seo";
+import { jsonLd, pageMetadata, siteOrigin } from "@/lib/seo";
 import styles from "./page.module.css";
 
 export const metadata = pageMetadata("Design engineering, brand identity & web services", "Design engineering, brand identity, web design, custom development, e-commerce, web applications, AI integration and automation, SEO and ongoing support by Askold Makrikov.", "/services");
@@ -18,7 +18,33 @@ export default function ServicesPage() {
     { project: getProject("ilab")!, caption: "iLab — repair-service website" },
     { project: getProject("fixmobile")!, caption: "FixMobile — e-commerce design" },
   ];
-  return <PageShell><div className={styles.page}>
+  const schema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Service",
+        name: "Independent Design Engineering & Brand Services",
+        provider: { "@type": "Person", name: "Askold Makrikov", url: siteOrigin },
+        url: `${siteOrigin}/services`,
+        hasOfferCatalog: {
+          "@type": "OfferCatalog",
+          name: "Services",
+          itemListElement: serviceDirectory.map(item => ({
+            "@type": "Offer",
+            itemOffered: { "@type": "Service", name: item.title, url: `${siteOrigin}/services#${item.id}` },
+          })),
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: siteOrigin },
+          { "@type": "ListItem", position: 2, name: "Services", item: `${siteOrigin}/services` },
+        ],
+      },
+    ],
+  };
+  return <PageShell><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(schema) }} /><div className={styles.page}>
     <ArtPageHeading kind="services" />
     <nav className={`container ${styles.directory}`} aria-labelledby="services-directory-heading">
       <h2 id="services-directory-heading">Services</h2>

@@ -4,9 +4,20 @@
 .shop { width: 44%; right: 0; top: 52%; }
 .composition img { width: 100%; height: auto; display: block; }
 .composition a:focus-visible { outline-offset: 6px; z-index: 2; }
-.caseAction { margin-top: 28px; }
+.proofBand { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px 48px; align-items: end; margin-top: 40px; }
+.proofBand :global(.feature-note) { margin-top: 0; }
+.proofMetrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 24px; margin: 0; padding: 20px 24px; background: #141412; }
+.proofMetrics dt { font-size: 13px; color: var(--color-muted); line-height: 1.4; }
+.proofMetrics dd { margin: 8px 0 0; font-family: var(--font-editorial); font-size: clamp(28px, 2.6vw, 38px); line-height: 1; color: var(--color-gold); font-variant-numeric: tabular-nums; }
+.caseAction { margin-top: 32px; }
+@media (max-width: 960px) {
+  .proofBand { grid-template-columns: 1fr; gap: 28px; }
+}
 @media (max-width: 760px) {
   .composition { padding-bottom: calc(127.78% - 24px); }
   .main { width: 100%; }
   .shop { width: 84%; top: auto; bottom: 0; }
+  .proofBand { margin-top: 28px; }
+  .proofMetrics { padding: 16px 18px; gap: 16px 12px; }
+  .proofMetrics dd { font-size: 26px; }
 }
