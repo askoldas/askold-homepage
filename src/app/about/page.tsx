@@ -48,7 +48,7 @@ export default function AboutPage() {
             </h1>
             <p className={styles.heroLead}>
               I&apos;m Askold Makrikov, an independent design engineer and visual identity designer
-              based in Riga—bringing brand direction, interface craft, and production code together
+              based in Riga, bringing brand direction, interface craft, and production code together
               for clients locally and remotely.
             </p>
             <p className={styles.heroMeta}>Riga, Latvia · Remote-ready · Independent since 2015</p>
@@ -197,8 +197,8 @@ export default function AboutPage() {
                 background.
               </h2>
               <p>
-                Prior roles in web development, digital marketing, and business operations that
-                shape how I think about real commercial websites.
+                Selected roles in design engineering, web development, digital marketing, and
+                business operations that shape how I build real commercial products.
               </p>
             </header>
 
@@ -216,6 +216,11 @@ export default function AboutPage() {
                         <li key={responsibility}>{responsibility}</li>
                       ))}
                     </ul>
+                    {item.caseSlug ? (
+                      <Link className={`${styles.inlineLink} ${styles.timelineLink}`} href={`/work/${item.caseSlug}`}>
+                        {item.caseLabel || "Read case study"} <span aria-hidden="true"><ArrowUpRight /></span>
+                      </Link>
+                    ) : null}
                   </div>
                 </li>
               ))}

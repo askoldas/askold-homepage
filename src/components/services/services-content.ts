@@ -65,7 +65,7 @@ export const technicalServices: readonly TechnicalService[] = [
     fit: "A new shop, a growing catalog or a difficult product-selection journey.",
     deliverables: ["Catalog and category architecture", "Product discovery and detail pages", "Commerce integrations scoped to the operation"],
     proofs: [
-      { href: "https://ilab.lv/shop", title: "iLab — product catalog and online shop", caseHref: "/work/ilab", image: { src: "/media/work/ilab-shop.webp", width: 1440, height: 1000, alt: "iLab online shop and repair-parts catalog" } },
+      { href: "https://shop.ilab.lv", title: "iLab Shop — custom repair-parts e-commerce", caseHref: "/work/ilab", image: { src: "/media/work/ilab-shop.webp", width: 1440, height: 1000, alt: "iLab online shop and repair-parts catalog" } },
       { href: "/work/masterbean", title: "MasterBean — WooCommerce store", image: { src: "/media/work/masterbean-cover.webp", width: 1039, height: 780, alt: "MasterBean coffee website and online shop" } },
     ],
   },
@@ -87,12 +87,12 @@ export const aiAutomationOffer = {
   title: "AI integration & automation",
   statement: "Practical intelligence, built into how your business works.",
   description:
-    "Focused AI assistants, automated data flows and connected operational tools that remove repetitive work—designed with clear guardrails and direct human handoff.",
+    "Focused AI assistants, automated data flows and connected operational tools that remove repetitive work, designed with clear guardrails and direct human handoff.",
   areas: [
     {
       title: "Customer & lead AI assistants",
       description:
-        "Conversational website assistants grounded in your real services, pricing logic and FAQs—answering recurring questions while keeping direct contact one click away.",
+        "Conversational website assistants grounded in your real services, pricing logic and FAQs, answering recurring questions while keeping direct contact one click away.",
     },
     {
       title: "Automated data & content pipelines",
@@ -114,12 +114,12 @@ export const aiAutomationOffer = {
     {
       href: "/work/frio-estrella",
       title: "FRIO ESTRELLA — interactive estimate & AI assistant",
-      image: { src: "/media/work/frio-desktop.webp", width: 1440, height: 1000, alt: "FRIO ESTRELLA service website with interactive estimate calculator and AI chatbot" },
+      image: { src: "/media/work/frio-ai-assistant.webp", width: 1440, height: 1000, alt: "FRIO ESTRELLA English interface with the live Estrella AI consultant open" },
     },
   ],
 } as const;
 
 export const improvementServices = [
-  { id: "seo-performance", number: "07", title: "SEO & performance", description: "A clearer path for people and search engines, with improvements grounded in the site you have.", deliverables: ["Technical SEO, metadata and structured data", "Content architecture and internal linking", "Core Web Vitals and loading performance", "Search Console, analytics setup and data-informed improvements"] },
+  { id: "seo-performance", number: "07", title: "SEO & performance", description: "A clearer, faster path for people, search engines and AI crawlers, grounded in measurable technical audits and real site data.", deliverables: ["Technical SEO, structured data and AI search discoverability", "Content architecture, internal linking and crawl health", "Core Web Vitals, mobile Lighthouse and loading performance", "Search Console, analytics setup and data-informed improvements"] },
   { id: "support", number: "08", title: "Ongoing support", description: "A consistent partner for maintenance, new features and the next stage of your website.", deliverables: ["Maintenance, updates and troubleshooting", "Content, interface and functionality updates", "Planned improvements as the business evolves"] },
 ] as const;

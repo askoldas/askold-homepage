@@ -66,14 +66,25 @@
 .improvementTitle h3 { font-family: var(--font-editorial); font-size: clamp(32px, 3vw, 44px); line-height: 1.05; font-weight: 400; letter-spacing: -.025em; }
 .improvementRow p { max-width: 52ch; }
 .improvementRow ul { display: grid; gap: 10px; margin: 24px 0 0; padding-left: 20px; font-size: 17px; line-height: 1.5; }
-.seoEvidence { width: 100%; max-width: 720px; margin: 36px 0 0; }
-.seoEvidence > a { display: block; }
-.seoEvidence img { display: block; width: 100%; height: auto; }
-.seoEvidence figcaption { margin-top: 16px; color: var(--color-muted); }
-.seoEvidence figcaption p { max-width: none; font-size: 16px; line-height: 1.55; }
-.seoEvidence figcaption p + p { margin-top: 8px; }
-.evidenceLinks { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: 8px; }
+.seoEvidence { width: 100%; max-width: 760px; margin-top: 36px; display: grid; gap: 24px; }
+.seoPrimary { margin: 0; }
+.seoMetrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 24px; margin: 0 0 16px; padding: 18px 22px; background: #181714; }
+.seoMetrics dt { font-size: 13px; color: var(--color-muted); }
+.seoMetricValue { margin: 6px 0 0; font-family: var(--font-editorial); font-size: clamp(28px, 2.8vw, 38px); line-height: 1; color: var(--color-gold); font-variant-numeric: tabular-nums; }
+.seoMetricNote { margin: 6px 0 0; font-size: 13px; color: var(--color-muted); font-variant-numeric: tabular-nums; }
+.seoPrimary img, .seoAuditCard img { display: block; width: 100%; height: auto; }
+.seoPrimary figcaption { margin-top: 12px; color: var(--color-muted); }
+.seoPrimary figcaption p { max-width: none; font-size: 15px; line-height: 1.55; }
+.seoAudits { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: stretch; }
+.seoAuditCard { margin: 0; padding: 16px; background: #181714; display: flex; flex-direction: column; gap: 12px; }
+.seoAuditHeader { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; }
+.seoAuditTitle { font-size: 15px; line-height: 1.4; color: var(--color-ink); }
+.seoAuditScore { font-size: 14px; line-height: 1.4; color: var(--color-gold); font-variant-numeric: tabular-nums; }
+.seoAuditMedia { flex: 1; width: 100%; display: flex !important; align-items: center; justify-content: center; background: #ffffff !important; aspect-ratio: 16 / 9; }
+.seoAuditMedia img { width: 100%; height: 100%; object-fit: contain; }
+.evidenceLinks { display: flex; flex-wrap: wrap; gap: 4px 24px; }
 .page .evidenceLinks a { display: inline-flex; align-items: center; min-height: 44px; font-size: 16px; text-decoration: underline; text-underline-offset: .25em; }
+.page .evidenceLinks a:hover { color: var(--color-gold); }
 @media (max-width: 1000px) {
   .brandIntroduction > p { grid-column: 1 / 11; }
   .brandIntroduction .deliverables { grid-column: 1 / 12; }
@@ -102,6 +113,8 @@
   .improvementRow { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-block: 32px; }
   .improvementTitle h3 { font-size: 36px; }
   .improvementRow ul { font-size: 16px; }
+  .seoMetrics { grid-template-columns: 1fr; gap: 14px; padding: 16px 18px; }
+  .seoAudits { grid-template-columns: 1fr; gap: 16px; }
   .improve { padding-bottom: 32px; }
 }
 @media (prefers-reduced-motion: reduce) { .serviceName, .directory svg, .aiPreview img { transition: none; } .directory a:hover .serviceName, .directory a:focus-visible .serviceName, .aiPreview:hover img { transform: none; } }

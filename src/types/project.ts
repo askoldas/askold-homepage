@@ -33,6 +33,10 @@ export interface ProjectImage {
   width: number;
   height: number;
 }
+export interface ProjectLink {
+  label: string;
+  href: string;
+}
 export interface Project {
   /** Stable identifier independent of translated URL slugs. */
   id: string;
@@ -49,8 +53,10 @@ export interface Project {
   role?: string;
   stack?: readonly string[];
   websiteUrl?: string;
+  links?: readonly ProjectLink[];
   cover?: ProjectImage;
   evidence?: readonly ProjectEvidence[];
+  evidenceNote?: string;
   // Omit results until evidence, reporting dates and publication approval exist.
   results?: readonly VerifiedProjectResult[];
 }

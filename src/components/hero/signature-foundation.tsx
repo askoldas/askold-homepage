@@ -488,7 +488,7 @@ export function SignatureFoundation({ children }: { children?: ReactNode }) {
         {children ?? <section className={styles.bridge} id="approach" aria-labelledby="approach-heading" tabIndex={-1}>
           <h2 id="approach-heading">Good design has a job to do.</h2>
           <div className={styles.bridgeCopy}>
-            <p>I bring design and development together to make clear, distinctive websites — from custom builds and e-commerce to ongoing optimization.</p>
+            <p>I bring design and development together to make clear, distinctive websites, from custom builds and e-commerce to ongoing optimization.</p>
             <div className={styles.actions}>
               <a className={styles.link} href={WORK}>Explore my current portfolio <span aria-hidden="true"><ArrowUpRight /></span></a>
               <a className={styles.link} href={EMAIL}>Discuss your project <span aria-hidden="true"><ArrowUpRight /></span></a>

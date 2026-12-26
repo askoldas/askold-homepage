@@ -11,7 +11,30 @@ export const independentPractice = {
   ],
 } as const;
 
-export const career = [
+export interface CareerEntry {
+  dates: string;
+  role: string;
+  organization: string;
+  location: string;
+  responsibilities: readonly string[];
+  caseSlug?: string;
+  caseLabel?: string;
+}
+
+export const career: readonly CareerEntry[] = [
+  {
+    dates: "2025–2026",
+    role: "Lead Design Engineer",
+    organization: "iLab",
+    location: "Riga",
+    caseSlug: "ilab",
+    caseLabel: "Read the iLab case study",
+    responsibilities: [
+      "Designed and engineered the bilingual (LV/RU) repair service platform (ilab.lv), a custom e-commerce store for retail and B2B repair parts (shop.ilab.lv), and a custom React admin panel powered by a Firestore database.",
+      "Architected the device-to-model-to-part discovery flow, structured service taxonomy, and technical SEO foundation across hreflang, structured data, and internal linking.",
+      "Led ongoing UX, performance, and search optimization over a year-long partnership, supporting year-over-year growth in organic search visibility and site engagement.",
+    ],
+  },
   {
     dates: "2024–2025",
     role: "Web Developer",
@@ -39,10 +62,10 @@ export const career = [
     location: "Riga",
     responsibilities: [
       "Owned marketing and product visuals, company website updates, and designed the interface for an internal stock management application.",
-      "Managed day-to-day operations across sales, logistics, and suppliers — building a practical understanding of how real businesses work behind the website.",
+      "Managed day-to-day operations across sales, logistics, and suppliers, building a practical understanding of how real businesses work behind the website.",
     ],
   },
-] as const;
+];
 
 export const principles = [
   {
@@ -59,7 +82,7 @@ export const principles = [
   },
   {
     title: "Bridging design, code & business",
-    description: "One person from commercial goals and visual direction through production implementation — no handoff gaps.",
+    description: "One person from commercial goals and visual direction through production implementation, with no handoff gaps.",
   },
 ] as const;
 
@@ -93,12 +116,12 @@ export const expertise = [
 
 export const aiWorkflow = {
   heading: "AI in my workflow.",
-  lead: "AI speeds up exploration, prototyping, and routine implementation—while positioning, visual judgment, architecture, and every final decision stay human-led.",
+  lead: "AI speeds up exploration, prototyping, and routine implementation, while positioning, visual judgment, architecture, and every final decision stay human-led.",
   pillars: [
     {
       title: "Faster visual & concept exploration",
       description:
-        "Testing art direction, imagery treatments, and layout ideas early with generative tools and working interactive prototypes—so you react to real directions instead of abstract slides.",
+        "Testing art direction, imagery treatments, and layout ideas early with generative tools and working interactive prototypes, so you react to real directions instead of abstract slides.",
     },
     {
       title: "AI-assisted engineering, human-led craft",
