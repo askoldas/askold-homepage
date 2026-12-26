@@ -9,11 +9,13 @@
 .introduction dl { grid-column: 3; margin: 0; display: grid; gap: 24px; }
 .introduction dt { font-size: 14px; color: #b4b0a6; }
 .introduction dd { margin: 8px 0 0; font-size: 17px; }
-.link { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; margin-top: 24px; font-size: 16px; }
+.links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; margin-top: 24px; }
+.link { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: .25em; font-size: 16px; }
 .link:hover { color: #f0c332; }
 .cover { margin: 0; }
 .cover img { width: 100%; height: auto; max-height: 960px; object-fit: contain; object-position: left; }
 .tallCover { aspect-ratio: 3 / 2; overflow: hidden; }
+.tallCover button { height: 100%; }
 .tallCover img { height: 100%; max-height: none; object-fit: cover; object-position: top; }
 .overview { margin: 48px 0 0 17%; max-width: 56ch; font-size: clamp(20px, 2vw, 26px); line-height: 1.5; }
 .identity .overview, .creative .overview { margin-left: 0; }
@@ -44,7 +46,8 @@
   .heading { padding-top: 32px; padding-bottom: 32px; }
   .introduction { grid-template-columns: 1fr; gap: 28px; margin-top: 28px; }
   .introduction > div, .introduction dl { grid-column: 1; }
-  .introduction dl { grid-template-columns: 1fr 1fr; gap: 24px; }
+  .introduction dl { grid-template-columns: 1fr 1fr; gap: 20px 24px; }
+  .metaWide { grid-column: 1 / -1; }
   .overview { margin: 32px 0 0; }
   .essay .text, .visual .text, .portrait .sectionInner { grid-template-columns: 1fr; gap: 28px; }
   .portrait .text > div { margin-top: 24px; }

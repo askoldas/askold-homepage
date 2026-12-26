@@ -6,7 +6,8 @@ import { PageInquiry } from "@/components/interior/page-inquiry";
 import { TechnicalSelector } from "@/components/services/technical-selector";
 import { IdentityCarousel } from "@/components/services/identity-carousel";
 import { aiAutomationOffer, identityDeliverables, improvementServices, serviceDirectory, webDeliverables } from "@/components/services/services-content";
-import { getProject, ilabSearchEvidence } from "@/content/projects";
+import { CaseLightbox } from "@/components/work/case-lightbox";
+import { getProject, ilabAhrefsEvidence, ilabTrafficEvidence, ilabWebVitalsEvidence } from "@/content/projects";
 import { pageMetadata } from "@/lib/seo";
 import styles from "./page.module.css";
 
@@ -35,7 +36,7 @@ export default function ServicesPage() {
         <div className={styles.webProof}>{webExamples.map(({ project, caption }) => <figure key={project.id}><Link className={styles.webPreview} href={`/work/${project.slug}`} aria-label={`Explore the ${project.title} website case study`}><Image src={project.cover.src} alt={project.cover.alt} width={project.cover.width} height={project.cover.height} sizes="(max-width: 760px) 42vw, 300px" loading="lazy" /></Link><figcaption><Link href={`/work/${project.slug}`}>{caption}</Link></figcaption></figure>)}</div>
       </div>
     </section>
-    <section className={`${styles.chapter} ${styles.technical}`} aria-labelledby="technical-heading"><div className="container"><h2 id="technical-heading">Built around your business.</h2><p className={styles.technicalIntroduction}>A website, a shop or a tailored web application — shaped around what the business needs to do.</p><TechnicalSelector /></div></section>
+    <section className={`${styles.chapter} ${styles.technical}`} aria-labelledby="technical-heading"><div className="container"><h2 id="technical-heading">Built around your business.</h2><p className={styles.technicalIntroduction}>A website, a shop or a tailored web application, shaped around what the business needs to do.</p><TechnicalSelector /></div></section>
     <section className={`${styles.chapter} ${styles.aiChapter}`} aria-labelledby={aiAutomationOffer.id}>
       <div className="container">
         <div className={styles.aiIntro}>
@@ -70,7 +71,30 @@ export default function ServicesPage() {
         </div>
       </div>
     </section>
-    <section className={`${styles.chapter} ${styles.improve}`} aria-labelledby="improve-heading"><div className="container"><h2 id="improve-heading">Good work doesn’t end at launch.</h2><div className={styles.improvementRows}>{improvementServices.map(service => <article className={styles.improvementRow} key={service.id} aria-labelledby={service.id}><div className={styles.improvementTitle}><span className={styles.number} aria-hidden="true">{service.number}</span><h3 id={service.id}>{service.title}</h3></div><div><p>{service.description}</p><ul>{service.deliverables.map(item => <li key={item}>{item}</li>)}</ul>{service.id === "seo-performance" ? <figure className={styles.seoEvidence}><a href={ilabSearchEvidence.image.src} target="_blank" rel="noopener noreferrer" aria-label="View full-size iLab Search Console report (opens in a new tab)"><Image src={ilabSearchEvidence.image.src} alt={ilabSearchEvidence.image.alt} width={ilabSearchEvidence.image.width} height={ilabSearchEvidence.image.height} sizes="(max-width: 900px) 90vw, 720px" loading="lazy" /></a><figcaption><p>{ilabSearchEvidence.period}</p><p>{ilabSearchEvidence.caption}</p><div className={styles.evidenceLinks}><a href={ilabSearchEvidence.image.src} target="_blank" rel="noopener noreferrer" aria-label="View full-size iLab Search Console report (opens in a new tab)">View full-size report</a><Link href="/work/ilab">Explore the iLab case study</Link></div></figcaption></figure> : null}</div></article>)}</div></div></section>
+    <section className={`${styles.chapter} ${styles.improve}`} aria-labelledby="improve-heading"><div className="container"><h2 id="improve-heading">Good work doesn’t end at launch.</h2><div className={styles.improvementRows}>{improvementServices.map(service => <article className={styles.improvementRow} key={service.id} aria-labelledby={service.id}><div className={styles.improvementTitle}><span className={styles.number} aria-hidden="true">{service.number}</span><h3 id={service.id}>{service.title}</h3></div><div><p>{service.description}</p><ul>{service.deliverables.map(item => <li key={item}>{item}</li>)}</ul>{service.id === "seo-performance" ? <CaseLightbox><div className={styles.seoEvidence}>
+      <figure className={styles.seoPrimary}>
+        <dl className={styles.seoMetrics}>{ilabTrafficEvidence.metrics.map(metric => <div key={metric.label}><dt>{metric.label}</dt><dd className={styles.seoMetricValue}>{metric.current}</dd><dd className={styles.seoMetricNote}>{metric.previous}</dd></div>)}</dl>
+        <button type="button" data-lightbox-src={ilabTrafficEvidence.image.src} data-lightbox-alt={ilabTrafficEvidence.image.alt} data-lightbox-caption={ilabTrafficEvidence.caption} aria-label="Inspect full iLab traffic overview chart"><Image src={ilabTrafficEvidence.image.src} alt={ilabTrafficEvidence.image.alt} width={ilabTrafficEvidence.image.width} height={ilabTrafficEvidence.image.height} sizes="(max-width: 900px) 90vw, 760px" loading="lazy" /></button>
+        <figcaption><p>{ilabTrafficEvidence.caption}</p></figcaption>
+      </figure>
+      <div className={styles.seoAudits}>
+        <figure className={styles.seoAuditCard}>
+          <div className={styles.seoAuditHeader}>
+            <span className={styles.seoAuditTitle}>Mobile PageSpeed</span>
+            <span className={styles.seoAuditScore}>96 / 100 Performance</span>
+          </div>
+          <button type="button" className={styles.seoAuditMedia} data-lightbox-src={ilabWebVitalsEvidence.image.src} data-lightbox-alt={ilabWebVitalsEvidence.image.alt} data-lightbox-caption={ilabWebVitalsEvidence.caption} aria-label="Inspect mobile PageSpeed Insights audit"><Image src={ilabWebVitalsEvidence.image.src} alt={ilabWebVitalsEvidence.image.alt} width={ilabWebVitalsEvidence.image.width} height={ilabWebVitalsEvidence.image.height} sizes="(max-width: 760px) 90vw, 370px" loading="lazy" /></button>
+        </figure>
+        <figure className={styles.seoAuditCard}>
+          <div className={styles.seoAuditHeader}>
+            <span className={styles.seoAuditTitle}>Ahrefs Site Audit</span>
+            <span className={styles.seoAuditScore}>99 / 100 Site Health</span>
+          </div>
+          <button type="button" className={styles.seoAuditMedia} data-lightbox-src={ilabAhrefsEvidence.image.src} data-lightbox-alt={ilabAhrefsEvidence.image.alt} data-lightbox-caption={ilabAhrefsEvidence.caption} aria-label="Inspect Ahrefs site health and AI discoverability audit"><Image src={ilabAhrefsEvidence.image.src} alt={ilabAhrefsEvidence.image.alt} width={ilabAhrefsEvidence.image.width} height={ilabAhrefsEvidence.image.height} sizes="(max-width: 760px) 90vw, 370px" loading="lazy" /></button>
+        </figure>
+      </div>
+      <div className={styles.evidenceLinks}><Link href="/work/ilab">Explore the iLab case study &amp; full reports</Link></div>
+    </div></CaseLightbox> : null}</div></article>)}</div></div></section>
     <PageInquiry flush />
   </div></PageShell>;
 }

@@ -351,6 +351,7 @@
   line-height: 1.6;
   margin-top: 12px;
 }
+.timelineLink { margin-top: 16px; }
 
 .educationBlock {
   margin-top: clamp(64px, 7vw, 96px);
