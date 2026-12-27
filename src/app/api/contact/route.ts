@@ -48,9 +48,11 @@ export async function POST(request: Request) {
   const hash = createHash("sha256").update(JSON.stringify(fields)).digest("hex");
   try {
     const resend = new Resend(key);
+    const subject = inquiry.topic ? `New project inquiry (${inquiry.topic})` : "New project inquiry";
+    const topicLine = inquiry.topic ? `Topic: ${inquiry.topic}\n` : "";
     const { data, error } = await resend.emails.send({
-      from, to, replyTo: inquiry.email, subject: "New project inquiry",
-      text: `Name: ${inquiry.name}\nEmail: ${inquiry.email}\n\nMessage:\n${inquiry.message}`,
+      from, to, replyTo: inquiry.email, subject,
+      text: `Name: ${inquiry.name}\nEmail: ${inquiry.email}\n${topicLine}\nMessage:\n${inquiry.message}`,
     }, { idempotencyKey: `contact/${submissionId}/${hash}` });
     if (error || typeof data?.id !== "string" || !data.id.trim()) return respond(502);
     return Response.json({ success: true }, { headers: { "Cache-Control": "no-store" } });

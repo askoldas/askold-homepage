@@ -1,5 +1,5 @@
 .gallery { position: relative; }
-.stage { position: relative; overflow: hidden; height: calc(38vw + 190px); max-height: 710px; min-height: 420px; touch-action: pan-y pinch-zoom; }
+.stage { position: relative; overflow: hidden; height: calc(38vw + 216px); max-height: 740px; min-height: 440px; touch-action: pan-y pinch-zoom; }
 .slide { position: absolute; top: 0; left: 0; width: calc((100% - clamp(32px, 4.4vw, 64px)) * .583333); transform-origin: top left; }
 .slide:nth-child(n+3) { visibility: hidden; }
 .slide:nth-child(2) { transform: translate(111%, 120px); }
@@ -10,6 +10,7 @@
 .image { width: 100%; aspect-ratio: 36 / 25; overflow: hidden; background: var(--color-surface); }
 .image img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
 .slide h3 { font-size: 25px; font-weight: 400; }
+.slide .meta { margin: 0 0 6px; font-size: 13px; line-height: 1.4; color: var(--color-muted); letter-spacing: .02em; font-variant-numeric: tabular-nums; max-width: none; }
 .slide p { font-size: 16px; line-height: 1.6; margin-top: 12px; max-width: 45ch; }
 .slide h3 a:hover { color: var(--color-gold); }
 .slide a:focus-visible { outline-offset: -3px; }
@@ -19,7 +20,7 @@
 .controls button[aria-disabled="true"] { opacity: .5; cursor: default; }
 .counter { font-size: 15px; font-variant-numeric: tabular-nums; min-width: 52px; text-align: center; }
 @media (max-width: 760px) {
-  .stage { height: calc(53vw + 188px); min-height: 340px; max-height: none; }
+  .stage { height: calc(53vw + 216px); min-height: 360px; max-height: none; }
   .slide { width: 82%; }
   .slide:nth-child(2) { transform: translate(calc(100% + 18px), 36px); }
   .slide:nth-child(2) .mediaLink { transform: scale(.62); }
