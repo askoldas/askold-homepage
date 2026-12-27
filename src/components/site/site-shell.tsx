@@ -10,7 +10,7 @@ import styles from "./site-shell.module.css";
 export function Footer({ homeActionBar = false }: { homeActionBar?: boolean }) {
   return (
     <footer className={styles.footer} data-home-actions={homeActionBar ? "true" : undefined}>
-      <div className={`container ${styles.inner}`}>
+      <div className={styles.inner}>
         <div className={styles.primary}>
           <div className={styles.identity}>
             <Link className={styles.wordmark} href="/" aria-label="ASKOLD.ME homepage">
