@@ -1,8 +1,11 @@
-.contact { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; border: 0; padding: clamp(96px, 8vw, 128px) 0 64px; overflow-y: auto; overscroll-behavior: contain; background: #f0c332; color: #171612; color-scheme: light; }
-.contact::backdrop { background: #000; }
-.close { position: fixed; top: max(20px, env(safe-area-inset-top)); right: max(var(--space-gutter), env(safe-area-inset-right)); display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 48px; padding: 8px 16px; border: 1px solid #171612; background: #f0c332; color: #171612; cursor: pointer; z-index: 1; }
-.close span { font-size: 26px; line-height: 1; }
+.contact { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; border: 0; padding: 0 0 64px; overflow-y: auto; overscroll-behavior: contain; background: #f0c332; color: #171612; color-scheme: light; will-change: transform; }
+.contact::backdrop { background: rgba(0, 0, 0, .72); }
+.topBar { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; min-height: 88px; padding: max(16px, env(safe-area-inset-top)) max(var(--space-gutter, clamp(24px, 4.5vw, 64px)), env(safe-area-inset-right)) 16px max(var(--space-gutter, clamp(24px, 4.5vw, 64px)), env(safe-area-inset-left)); background: rgba(240, 195, 50, .94); backdrop-filter: blur(8px); border-bottom: 1px solid rgba(23, 22, 18, .12); }
+.brand { display: inline-flex; align-items: center; min-height: 44px; font-size: 27px; font-weight: 500; letter-spacing: -0.06em; color: #171612; }
+.close { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; padding: 6px 14px; border: 1px solid #171612; background: transparent; color: #171612; font-size: 16px; cursor: pointer; transition: background-color 150ms ease, color 150ms ease; }
+.close span { font-size: 22px; line-height: 1; }
 .close:hover { background: #171612; color: #f0c332; }
+.body { padding-top: clamp(40px, 5vw, 72px); }
 .noScript { padding: 24px var(--space-gutter); background: #f0c332; color: #171612; }
 .noScript a { text-decoration: underline; }
 .contact h2 { font-family: var(--font-editorial); font-size: clamp(56px, 10.5vw, 152px); font-weight: 400; line-height: .92; letter-spacing: -.045em; text-wrap: balance; }
@@ -40,10 +43,13 @@
 .contact .details a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
 .contact :focus-visible { outline: 2px solid #171612; outline-offset: 5px; }
 .contact .details a:focus-visible, .contact .form :focus-visible { outline: 2px solid #171612; outline-offset: 5px; }
-.contact:focus-visible { outline: 2px solid #171612; outline-offset: -8px; }
+.contact:focus { outline: none; }
+.contact:focus-visible { outline: none; }
 .contact .form :global(.draft-fallback) textarea { min-height: 200px; }
-@media (max-width: 767px) {
-  .contact { padding-block: 96px 48px; }
+@media (max-width: 760px) {
+  .contact { padding-bottom: 48px; }
+  .topBar { min-height: 76px; padding: max(12px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right)) 12px max(24px, env(safe-area-inset-left)); }
+  .body { padding-top: 32px; }
   .contact h2 { font-size: clamp(48px, 12vw, 80px); }
   .composition { grid-template-columns: 1fr; gap: 48px; margin-top: 48px; }
   .details, .form { grid-column: 1; }

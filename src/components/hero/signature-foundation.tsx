@@ -70,7 +70,7 @@ export function Header() {
     </>;
   }
   return <header className={styles.header} ref={header}>
-    <Link className={styles.brand} href="/" aria-label="ASKOLD.ME homepage">ASKOLD.ME</Link>
+    <Link className={styles.brand} href="/" aria-label="ASKOLD.ME homepage">ASKOLD<span className={styles.brandAccent}>.ME</span></Link>
     <nav className={`${styles.navigation} ${styles.desktopNavigation}`} aria-label="Main navigation">{links()}</nav>
     <details className={styles.mobileNavigation} ref={disclosure}>
       <summary className={styles.menu} ref={summary}>Menu <span aria-hidden="true">+</span></summary>
