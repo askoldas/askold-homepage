@@ -44,6 +44,7 @@ export function Header() {
   const disclosure = useRef<HTMLDetailsElement>(null);
   const summary = useRef<HTMLElement>(null);
   const header = useRef<HTMLElement>(null);
+  const progress = useRef<HTMLDivElement>(null);
   useEffect(() => {
     function escape(event: KeyboardEvent) {
       if (event.key !== "Escape" || !disclosure.current?.open) return;
@@ -60,6 +61,37 @@ export function Header() {
       document.removeEventListener("pointerdown", outside);
     };
   }, []);
+  useEffect(() => {
+    const bar = progress.current;
+    if (!bar) return;
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const scroller = document.scrollingElement || document.documentElement;
+      const scrollY = window.scrollY || scroller.scrollTop || 0;
+      const max = Math.max(0, scroller.scrollHeight - window.innerHeight);
+      const ratio = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
+      bar.style.transform = `scaleX(${ratio})`;
+    };
+    const schedule = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", schedule, { passive: true });
+    document.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule, { passive: true });
+    window.visualViewport?.addEventListener("resize", schedule);
+    const observer = new ResizeObserver(schedule);
+    observer.observe(document.documentElement);
+    return () => {
+      if (raf) cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", schedule);
+      document.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      window.visualViewport?.removeEventListener("resize", schedule);
+      observer.disconnect();
+    };
+  }, [pathname]);
   function links() {
     const close = () => { if (disclosure.current) disclosure.current.open = false; };
     return <>
@@ -76,6 +108,7 @@ export function Header() {
       <summary className={styles.menu} ref={summary}>Menu <span aria-hidden="true">+</span></summary>
       <nav className={styles.navigation} aria-label="Main navigation">{links()}</nav>
     </details>
+    <div ref={progress} className={styles.scrollProgress} aria-hidden="true" />
   </header>;
 }
 

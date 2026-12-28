@@ -1,14 +1,12 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import styles from "./page-motion.module.css";
 
 export function PageMotion() {
   const pathname = usePathname();
-  const progressRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const main = document.getElementById("main-content");
@@ -22,25 +20,7 @@ export function PageMotion() {
         let disposed = false;
         let refreshTimer: ReturnType<typeof setTimeout> | undefined;
 
-        // 1. Scrubbed 2px gold reading-progress hairline along the header edge
-        if (progressRef.current) {
-          gsap.fromTo(
-            progressRef.current,
-            { scaleX: 0 },
-            {
-              scaleX: 1,
-              ease: "none",
-              scrollTrigger: {
-                trigger: document.documentElement,
-                start: "top top",
-                end: "bottom bottom",
-                scrub: 0.15,
-              },
-            },
-          );
-        }
-
-        // 2. Editorial opening entrance for above-the-fold header elements
+        // 1. Editorial opening entrance for above-the-fold header elements
         const header = main.querySelector<HTMLElement>("header");
         if (header) {
           const heroNodes = Array.from(
@@ -177,5 +157,5 @@ export function PageMotion() {
     };
   }, [pathname]);
 
-  return <div ref={progressRef} className={styles.progressBar} aria-hidden="true" />;
+  return null;
 }
